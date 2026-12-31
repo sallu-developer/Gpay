@@ -39,6 +39,7 @@ class _UpiPinScreenState extends State<UpiPinScreen> {
   Future<void> _submit() async {
     if (_pin.length < 4) return;
     final navigator = Navigator.of(context);
+    final currentRoute = ModalRoute.of(context);
     final result = await navigator.push<String>(
       MaterialPageRoute<String>(
         builder: (context) => TransferringScreen(
@@ -50,7 +51,10 @@ class _UpiPinScreenState extends State<UpiPinScreen> {
         ),
       ),
     );
-    if (mounted && result != null) {
+    if (mounted &&
+        (currentRoute?.isActive ?? false) &&
+        navigator.canPop() &&
+        result != null) {
       navigator.pop(result);
     }
   }

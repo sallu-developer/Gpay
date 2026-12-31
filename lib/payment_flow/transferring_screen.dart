@@ -34,6 +34,7 @@ class _TransferringScreenState extends State<TransferringScreen> {
     _timer = Timer(const Duration(milliseconds: 1400), () async {
       if (!mounted) return;
       final navigator = Navigator.of(context);
+      final currentRoute = ModalRoute.of(context);
       final failedAmount = await navigator.push<String>(
         MaterialPageRoute<String>(
           builder: (context) => PaymentFailedScreen(
@@ -42,8 +43,11 @@ class _TransferringScreenState extends State<TransferringScreen> {
           ),
         ),
       );
-      if (mounted) {
-        navigator.pop(failedAmount ?? widget.amount);
+      if (mounted &&
+          (currentRoute?.isActive ?? false) &&
+          navigator.canPop() &&
+          failedAmount != null) {
+        navigator.pop(failedAmount);
       }
     });
   }

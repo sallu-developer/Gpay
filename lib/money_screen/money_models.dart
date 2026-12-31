@@ -54,7 +54,7 @@ abstract final class MoneyDummyData {
       maskedNumber: '••••6490',
       accountType: 'Savings account',
       bankKey: 'axis',
-      Balance: '₹4,00,010',
+      Balance: '₹4,10,751',
     ),
   ];
 

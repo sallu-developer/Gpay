@@ -91,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _openRechargeScreen() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (context) => const RechargeScreen(showBottomNav: true),
+        builder: (context) => const RechargeScreen(showBottomNav: false),
       ),
     );
   }

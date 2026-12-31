@@ -92,6 +92,7 @@ class _MoneyTransferScreenState extends State<MoneyTransferScreen> {
       return;
     }
     final navigator = Navigator.of(context);
+    final currentRoute = ModalRoute.of(context);
     final failedAmount = await navigator.push<String>(
       MaterialPageRoute<String>(
         builder: (context) => UpiPinScreen(
@@ -103,7 +104,10 @@ class _MoneyTransferScreenState extends State<MoneyTransferScreen> {
         ),
       ),
     );
-    if (mounted && failedAmount != null) {
+    if (mounted &&
+        (currentRoute?.isActive ?? false) &&
+        navigator.canPop() &&
+        failedAmount != null) {
       navigator.pop(failedAmount);
     }
   }
